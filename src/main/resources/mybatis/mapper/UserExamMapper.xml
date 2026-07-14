@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.huizhu.exam.core.dao.HzUserExamDao">
+
+    <resultMap id="userExamVo" type="net.huizhu.exam.controller.exam.vo.UserExamVo">
+        <result  column="id" property="id"/>
+        <result  column="user_id" property="userId"/>
+        <result  column="name" property="name"/>
+        <result  column="exam_id" property="examId"/>
+        <result column="title" property="title"/>
+        <result  column="try_count" property="tryCount"/>
+        <result  column="max_score" property="maxScore"/>
+        <result  column="passed" property="passed"/>
+        <result  column="delay" property="delay"/>
+        <result  column="last_exam" property="lastExam"/>
+        <result  column="group_name" property="groupName"/>
+    </resultMap>
+
+    <select id="getUserExamPage" resultMap="userExamVo" >
+        SELECT
+               e.id,e.user_id,u.`name`,e.exam_id,e.try_count,e.max_score,e.passed,e.delay,e.last_exam,g.group_name,a.title,a.total_time
+        FROM hz_user_exam e LEFT JOIN sys_user_ext u ON e.user_id = u.user_id JOIN sys_user_group g ON u.user_id = g.user_id JOIN hz_exam a ON e.exam_id = a.id
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="getUserExamAll" resultMap="userExamVo" >
+        SELECT
+            e.id,e.user_id,u.`name`,e.exam_id,e.try_count,e.max_score,e.passed,e.delay,e.last_exam,g.group_name,a.title,a.total_time
+        FROM hz_user_exam e LEFT JOIN sys_user_ext u ON e.user_id = u.user_id LEFT JOIN sys_user_group g ON u.user_id = g.user_id LEFT JOIN hz_exam a ON e.exam_id = a.id
+            ${ew.customSqlSegment}
+    </select>
+
+    <select id="getExamPage" resultMap="userExamVo">
+        SELECT
+               u.id,u.user_id,u.exam_id,e.title,u.try_count,u.max_score,u.passed,u.delay,u.last_exam
+        FROM
+             hz_user_exam u LEFT JOIN hz_exam e ON u.exam_id = e.id
+            ${ew.customSqlSegment}
+    </select>
+
+
+
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="net.huizhu.exam.core.dao.SysInstitutionDao">
+
+    <select id="getInstitutionByuser" parameterType="long" resultType="SysInstitution">
+        SELECT
+            i.`code`,i.`name`,i.create_time,i.end_time,i.type,i.`status`,i.service
+        FROM
+            sys_user_ext e  LEFT JOIN sys_institution i  ON i.`code` = e.institution_id
+        WHERE
+            user_id = #{userid}
+    </select>
+
+</mapper>

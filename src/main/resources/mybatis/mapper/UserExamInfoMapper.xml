@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.huizhu.exam.core.dao.HzUserExamInfoDao">
+
+    <resultMap id="userExamInfoVo" type="net.huizhu.exam.controller.exam.vo.UserExamInfoVo">
+        <result  column="id" property="id"/>
+        <result  column="user_id" property="userId"/>
+        <result  column="exam_id" property="examId"/>
+        <result column="title" property="title"/>
+        <result  column="exam_time" property="examTime"/>
+        <result  column="use_time" property="useTime"/>
+        <result  column="status" property="status"/>
+    </resultMap>
+
+    <select id="getUserExamInfoAll" resultMap="userExamInfoVo">
+        SELECT
+            i.id,i.user_id,i.exam_id,e.title,i.exam_time,i.use_time,i.`status`
+        FROM
+            hz_user_exam_info i LEFT JOIN hz_exam e  ON i.exam_id = e.id
+            ${ew.customSqlSegment}
+    </select>
+
+
+</mapper>

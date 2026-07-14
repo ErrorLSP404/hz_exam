@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.huizhu.exam.core.dao.HzExamDao">
+
+    <select id="getExamPage" resultType="HzExam" >
+        SELECT
+            e.id,e.title,e.auth,e.time_limit,e.start_time,e.end_time,e.total_score,e.total_time,e.qualify_score,e.state,p.paper_id
+        FROM
+            hz_exam e LEFT JOIN hz_exam_paper p ON e.id  = p.exam_id
+            ${ew.customSqlSegment}
+    </select>
+
+    <select id="getExamBygroupId" parameterType="string" resultType="HzExam">
+        SELECT e.id,e.institution_id,e.institution_name,e.title,e.content,e.type,e.state,e.time_limit,e.start_time,e.end_time,
+               e.create_time,e.total_score,e.total_time,e.qualify_score,e.result,e.note,e.thank,e.auth
+        FROM hz_exam e LEFT JOIN hz_exam_auth a ON e.id = a.exam_id WHERE e.auth = 1 AND a.`value` = #{groupid}
+    </select>
+
+
+    <select id="getNSExamBygroupId" parameterType="string" resultType="HzExam">
+        SELECT e.id,e.institution_id,e.institution_name,e.title,e.content,e.type,e.state,e.time_limit,e.start_time,e.end_time,
+               e.create_time,e.total_score,e.total_time,e.qualify_score,e.result,e.note,e.thank,e.auth
+        FROM hz_exam e LEFT JOIN hz_exam_auth a ON e.id = a.exam_id WHERE e.state = 0 AND e.auth = 1 AND a.`value` = #{groupid}
+    </select>
+
+
+</mapper>

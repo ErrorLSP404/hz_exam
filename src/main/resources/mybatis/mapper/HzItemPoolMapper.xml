@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.huizhu.exam.core.dao.HzItemPoolDao">
+
+    <!-- 随机抽题 -->
+    <select id="randomByType" parameterType="map" resultType="HzItemPool">
+        SELECT
+            id,subject_id,title,option_a,option_b,option_c,option_d,option_e,option_f,answer,type,analysis,image_url,level,difficulty,title_analysis,group_code
+        FROM
+            hz_item_pool
+        WHERE
+            type = #{type}
+        AND
+            subject_id = #{subject_id}
+        ORDER BY RAND()
+            LIMIT #{count}
+    </select>
+
+
+</mapper>
